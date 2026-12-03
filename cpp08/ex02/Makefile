@@ -1,9 +1,11 @@
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror
-NAME = Mutant
-SRC = $(wildcard *.cpp)
+NAME = mutant
+SRC = main.cpp
 
-all:
+all: $(NAME)
+
+$(NAME): $(SRC)
 	$(CXX) $(CXXFLAGS) $(SRC) -o $(NAME)
 
 clean:

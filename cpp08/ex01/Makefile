@@ -1,9 +1,11 @@
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror
-NAME = easyfind
-SRC = $(wildcard *.cpp)
+NAME = span
+SRC = main.cpp Span.cpp
 
-all:
+all: $(NAME)
+
+$(NAME): $(SRC)
 	$(CXX) $(CXXFLAGS) $(SRC) -o $(NAME)
 
 clean:

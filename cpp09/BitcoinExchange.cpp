@@ -51,7 +51,7 @@ bool Bitcoin::validateDate(std::string date)
 	std::string::size_type firstEnt = date.find('-');
 	std::string::size_type secondEnt = date.find('-', firstEnt + 1);
 	std::string::size_type errorEnt = date.find('-', secondEnt + 1);
-	if (!secondEnt || errorEnt != std::string::npos)
+	if (!firstEnt || !secondEnt || errorEnt != std::string::npos)
 	{
 		std::cerr << "date is not valid" << '\n';
 		return (false);
@@ -151,7 +151,7 @@ bool Bitcoin::validateCalendar()
 		std::cerr << "month is not valid" << '\n';
 		return (false);
 	}
-	if (_day > 30 && (_month == 4 || _month == 6 || _month == 9 || _month == 11 ))
+	if (_day > 30 && (_month == 4 || _month == 6 || _month == 9 || _month == 11))
 	{
 		std::cerr << "month is not valid" << '\n';
 		return (false);
@@ -271,12 +271,23 @@ bool Bitcoin::parseTxt(std::ifstream &file)
 				std::cout << "value is out of the bond" << '\n';
 				return (false);
 			}
+			_value = std::stod(valCheck);
+			BitcoinExcange(beforeDelim)
 		}
 	}
 	return (true);
 }
 
-void Bitcoin::BitcoinExcange()
+void Bitcoin::BitcoinExcange(std::string date)
 {
-	_container.upper_bound()
+	auto it = _container.upper_bound(date);
+
+	if (it == _container.begin())
+	{
+		return ;
+	}
+	--it;
+	double res = _value * it->second;
+	std::cout << res << '\n';
+	std::cout << it->first << " => " << it->second << '\n';
 }

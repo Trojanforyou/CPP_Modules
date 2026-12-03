@@ -5,7 +5,7 @@ int main()
 	std::vector<int> num = {10, 20, 30, 40};
 	try
 	{
-		std::vector<int>::iterator it = easyfind(num, 35);
+		std::vector<int>::iterator it = easyfind(num, 31);
 		std::cout << *it << '\n';
 	}
 	catch(const std::exception& e)

@@ -16,7 +16,7 @@ class Bitcoin
 		int _year;
 		int _month;
 		int _day;
-		int _value;
+		double _value;
 		int _date;
 		std::map<std::string, double> _container;
 		bool parse(std::string path);
@@ -29,5 +29,5 @@ class Bitcoin
 		bool parseCsv(std::ifstream &file);
 		bool validateCalendar();
 		bool validateDateTxt(std::ifstream &file);
-		void BitcoinExcange();
+		void BitcoinExcange(std::string date);
 };
